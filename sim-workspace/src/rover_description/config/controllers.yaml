@@ -1,0 +1,32 @@
+# The tuned controller stack. The baseline measurement uses it as-is; the
+# migration comparison translates it to the PhysX articulation drive.
+controller_manager:
+  ros__parameters:
+    update_rate: 100
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+    diff_drive_base_controller:
+      type: diff_drive_controller/DiffDriveController
+
+diff_drive_base_controller:
+  ros__parameters:
+    left_wheel_names:  ["left_wheel_joint"]
+    right_wheel_names: ["right_wheel_joint"]
+    # These two MUST agree with the xacro geometry or odometry lies. The
+    # baseline measurement verifies them against measured travel rather than
+    # trusting them.
+    wheel_separation: 0.30
+    wheel_radius: 0.075
+    publish_rate: 50.0
+    base_frame_id: base_footprint
+    odom_frame_id: odom
+    enable_odom_tf: true
+    open_loop: false
+    use_stamped_vel: false
+    # 0.8 m/s is ABOVE what FLAW-2's 8 rad/s joint limit allows (0.6 m/s).
+    # Gazebo ignores the limit and reaches 0.8; Isaac enforces it exactly.
+    linear.x.max_velocity: 0.8
+    linear.x.min_velocity: -0.8
+    linear.x.max_acceleration: 1.0
+    angular.z.max_velocity: 1.5
+    angular.z.max_acceleration: 2.0

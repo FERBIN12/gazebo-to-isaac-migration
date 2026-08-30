@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.log
+.venv/
+venv/
+sim-workspace/build/
+sim-workspace/install/
+sim-workspace/log/
+*.rosbag
+*.wav
+*.mp4
+.DS_Store
