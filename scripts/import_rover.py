@@ -55,7 +55,7 @@ PARAMS = BASE / "data/import_params.json"
 #                      root is bolted down, so the importer has to be told.
 #   merge_fixed_joints False: KEEP the fixed-joint structure. Merging is often
 #                      faster in PhysX but it destroys the link-by-link
-#                      correspondence every measurement in this section needs.
+#                      correspondence every later measurement needs.
 #   allow_self_collision False: enabling it broadly makes the robot touch its
 #                      own wheels at rest (3.1 s11).
 #   joint_drive_type / stiffness / damping are left None DELIBERATELY, so that
